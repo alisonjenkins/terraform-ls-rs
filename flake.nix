@@ -82,7 +82,7 @@
           nativeBuildInputs = with pkgs; [
             pkg-config
             protobuf # tonic-build needs protoc for the tfplugin6 protos
-          ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+          ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             # Faster linker; link time dominates clean builds of the many
             # workspace bin/test targets. Linux only (mold doesn't target macOS).
             mold
@@ -90,7 +90,7 @@
 
           buildInputs = with pkgs; [
             openssl
-          ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [
+          ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
             pkgs.libiconv
           ];
 
@@ -106,7 +106,7 @@
           SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
 
           # Link with mold on Linux (see nativeBuildInputs).
-          RUSTFLAGS = pkgs.lib.optionalString pkgs.stdenv.isLinux
+          RUSTFLAGS = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux
             "-C link-arg=-fuse-ld=mold";
 
           # Checks (clippy / test) build the dev+test profiles; debuginfo there
@@ -196,7 +196,7 @@
             RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
             RUST_BACKTRACE = "1";
             # Link with mold locally too (mold is pulled in via inputsFrom).
-            RUSTFLAGS = pkgs.lib.optionalString pkgs.stdenv.isLinux
+            RUSTFLAGS = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux
               "-C link-arg=-fuse-ld=mold";
             # Wire sccache as the rustc front-end. `cargo` honours
             # `RUSTC_WRAPPER` for every rustc invocation it would
