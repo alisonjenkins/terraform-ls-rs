@@ -95,7 +95,7 @@ jobs:
       # download of one of its deps).
       - name: Install cargo-zigbuild
         if: matrix.use_zig
-        uses: taiki-e/install-action@07b4745e0c39a41822af610387492e3e53aa222b # v2
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: cargo-zigbuild
 
