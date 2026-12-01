@@ -182,7 +182,7 @@
     "vscode:prepublish": "node esbuild.js --production"
   },
   "dependencies": {
-    "tar": "^7.4.3",
+    "tar": "^8.0.0",
     "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
