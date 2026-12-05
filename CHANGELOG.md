@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.3](https://github.com/alisonjenkins/terraform-ls-rs/compare/v0.18.2...v0.18.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8 ([472e4b2](https://github.com/alisonjenkins/terraform-ls-rs/commit/472e4b25173a4176c93d1e9e21185e38ffc058e0))
+* **deps:** update dependency vscode-languageclient to v12 ([19e508b](https://github.com/alisonjenkins/terraform-ls-rs/commit/19e508b36c85c58257d2b3e5157973d58ae4b45d))
+
 ## [0.18.2](https://github.com/alisonjenkins/terraform-ls-rs/compare/v0.18.1...v0.18.2) (2026-11-29)
 
 
