@@ -715,7 +715,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1003,9 +1003,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a67cc5751cb5996669b9780cd738d4541a76c2d5f2f10c17af4965c5a03a5f5"
 dependencies = [
  "fnv",
- "hcl-primitives",
+ "hcl-primitives 0.1.12",
  "pratt",
- "vecmap-rs",
+ "vecmap-rs 0.2.4",
+ "winnow",
+]
+
+[[package]]
+name = "hcl-edit"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b90ff70648711bc9c1da61147a59f95f6b4649aadf188a30e7589d208b6cdbe9"
+dependencies = [
+ "fnv",
+ "hcl-primitives 0.2.0",
+ "pratt",
+ "vecmap-rs 0.3.1",
  "winnow",
 ]
 
@@ -1014,6 +1027,18 @@ name = "hcl-primitives"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd662a8afeca01b5b5318f35baed70017b9f854bfa38bdcdadb87de946a49071"
+dependencies = [
+ "itoa",
+ "ryu",
+ "serde",
+ "unicode-ident",
+]
+
+[[package]]
+name = "hcl-primitives"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f6ff0a128fa0f155637a61857a37bdaea12be65389a69026863528d0ca1371d"
 dependencies = [
  "itoa",
  "ryu",
@@ -1329,7 +1354,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2121,7 +2146,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -2435,7 +2460,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2492,7 +2517,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2852,7 +2877,7 @@ dependencies = [
  "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2862,7 +2887,7 @@ source = "git+https://github.com/alisonjenkins/tf-format?tag=v0.5.3#07cd0f1f5bdd
 dependencies = [
  "clap",
  "glob",
- "hcl-edit",
+ "hcl-edit 0.9.7",
  "similar",
  "tempfile",
  "thiserror 2.0.21",
@@ -2874,7 +2899,7 @@ version = "0.18.2"
 dependencies = [
  "clap",
  "futures",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "reqwest",
  "ropey",
@@ -2903,7 +2928,7 @@ name = "tfls-core"
 version = "0.18.2"
 dependencies = [
  "criterion",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "rustc-hash",
  "semver",
@@ -2920,7 +2945,7 @@ name = "tfls-diag"
 version = "0.18.2"
 dependencies = [
  "criterion",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "ropey",
  "semver",
@@ -2937,7 +2962,7 @@ name = "tfls-engine"
 version = "0.18.2"
 dependencies = [
  "futures",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "rayon",
  "ropey",
@@ -2977,7 +3002,7 @@ dependencies = [
  "criterion",
  "dashmap",
  "futures",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "rayon",
  "reqwest",
@@ -3011,7 +3036,7 @@ name = "tfls-parser"
 version = "0.18.2"
 dependencies = [
  "criterion",
- "hcl-edit",
+ "hcl-edit 0.10.1",
  "ls-types",
  "ropey",
  "serde",
@@ -3568,6 +3593,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9758649b51083aa8008666f41c23f05abca1766aad4cc447b195dd83ef1297b"
 
 [[package]]
+name = "vecmap-rs"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a65231726fc2f0da522df4b4f3373793a7c6d96a2903728531bdf38aec1b9f56"
+
+[[package]]
 name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3722,7 +3753,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
